@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auntie Anne's Kitchen Tracker</title>
+    <meta name="description"
+        content="Production tracking app for Auntie Anne's kitchen — log items, quantities, and timestamps.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="theme-color" content="#e8a832">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kitchen Tracker">
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">🥨</span>
+                <h1>Auntie Anne's <span class="accent">Kitchen Tracker</span></h1>
+            </div>
+            <div id="today-summary" class="summary-badge">
+                <span class="summary-label">Today</span>
+                <span id="total-count" class="summary-number">0</span>
+                <span class="summary-unit">items</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-main">
+        <!-- Product Selection -->
+        <section id="product-section">
+            <h2 class="section-title">Select Product</h2>
+            <div id="product-grid" class="product-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Quantity & Log -->
+        <section id="action-section">
+            <div class="action-bar">
+                <div class="quantity-control">
+                    <button id="qty-minus" class="qty-btn" aria-label="Decrease quantity">−</button>
+                    <span id="qty-display" class="qty-display">1</span>
+                    <button id="qty-plus" class="qty-btn" aria-label="Increase quantity">+</button>
+                </div>
+                <button id="log-btn" class="log-btn" disabled>
+                    <span class="log-btn-icon">📋</span>
+                    Log Production
+                </button>
+            </div>
+        </section>
+
+        <!-- Production Log -->
+        <section id="log-section">
+            <div class="log-header">
+                <h2 class="section-title">Production Log</h2>
+                <button id="clear-btn" class="clear-btn">🗑️ Clear</button>
+            </div>
+            <div id="log-table-wrapper" class="log-table-wrapper">
+                <table id="log-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="log-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state">
+                    <span class="empty-icon">📦</span>
+                    <p>No items logged yet.<br>Select a product and hit <strong>Log Production</strong>!</p>
+                </div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="export-bar">
+                <button id="download-csv-btn" class="export-btn export-btn--csv">
+                    <span class="export-btn-icon">📥</span>
+                    Download CSV
+                </button>
+                <button id="email-report-btn" class="export-btn export-btn--email">
+                    <span class="export-btn-icon">📧</span>
+                    Email Report
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="app-footer">
+        <p>Auntie Anne's Kitchen Tracker &copy; 2026</p>
+    </footer>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for offline PWA support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(() => console.log('Service Worker registered'))
+                .catch(err => console.warn('SW registration failed:', err));
+        }
+    </script>
+</body>
+
+</html>

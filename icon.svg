@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#251e17"/>
+      <stop offset="100%" stop-color="#1a1410"/>
+    </linearGradient>
+    <linearGradient id="pretzel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8a832"/>
+      <stop offset="100%" stop-color="#c78820"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  <!-- Pretzel shape -->
+  <g transform="translate(256,270) scale(3.2)">
+    <path d="M0,-45 C-25,-45 -42,-30 -42,-10 C-42,8 -28,20 -15,28 C-8,33 0,40 0,40 C0,40 8,33 15,28 C28,20 42,8 42,-10 C42,-30 25,-45 0,-45 Z M0,-35 C18,-35 32,-24 32,-10 C32,4 22,14 12,21 C6,25 0,30 0,30 C0,30 -6,25 -12,21 C-22,14 -32,4 -32,-10 C-32,-24 -18,-35 0,-35 Z" fill="url(#pretzel)"/>
+    <!-- Cross bands -->
+    <ellipse cx="-16" cy="0" rx="8" ry="14" fill="none" stroke="url(#pretzel)" stroke-width="5" transform="rotate(-30,-16,0)"/>
+    <ellipse cx="16" cy="0" rx="8" ry="14" fill="none" stroke="url(#pretzel)" stroke-width="5" transform="rotate(30,16,0)"/>
+    <!-- Salt dots -->
+    <circle cx="-10" cy="-20" r="2.5" fill="#f5efe8" opacity="0.7"/>
+    <circle cx="8" cy="-15" r="2" fill="#f5efe8" opacity="0.6"/>
+    <circle cx="-5" cy="-8" r="2.2" fill="#f5efe8" opacity="0.5"/>
+    <circle cx="14" cy="-25" r="1.8" fill="#f5efe8" opacity="0.65"/>
+    <circle cx="-18" cy="-10" r="1.5" fill="#f5efe8" opacity="0.55"/>
+    <circle cx="3" cy="-30" r="2" fill="#f5efe8" opacity="0.6"/>
+  </g>
+</svg>
